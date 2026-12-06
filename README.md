@@ -1,8 +1,16 @@
 # Simulated Checkout & Transaction List
 
-A frontend portfolio project featuring a simulated checkout form with live Luhn card validation, card masking, and an in-memory transaction list with date/status filters and a running total.
+A frontend checkout simulator with live Luhn card validation, masked card display, and an in-memory transaction list with date/status filters and a running total.
+
+**Live Demo:** https://nullwizard.github.io/simulated-checkout/
 
 > **Disclaimer:** This is a frontend simulation only. No real payments are processed, and no real card data should be entered.
+
+## Features
+
+- **Live Form Validation:** Validates cardholder name, positive USD amount (up to 2 decimal places), and card number using the Luhn algorithm before submission.
+- **Masked Receipt Display:** Clears the card field immediately on submit and shows only the last four digits (`•••• XXXX`).
+- **In-Memory Transaction List:** Prepends successful mock payments to a seeded transaction history with `Status` (`All`, `Succeeded`, `Failed`) and `Date` filters, plus a live `Succeeded Total`.
 
 ## Security & Privacy Practices
 
@@ -46,10 +54,3 @@ A frontend portfolio project featuring a simulated checkout form with live Luhn 
    ```bash
    npx serve .
    ```
-
-## Step-by-Step Build Plan
-
-- [x] **Step 1 — Validation & Tests:** Implement `normalizeCardNumber`, `isValidLuhn`, `getLastFourDigits`, `maskCardNumber`, `validateName`, `validateAmount`, and `validateCheckoutForm` with Vitest unit tests.
-- [x] **Step 2 — Checkout Form UI:** Wire live field validation, error messages, form submission, card-input clearing, and masked confirmation banner in `src/app.js`.
-- [x] **Step 3 — Transaction List & Filters:** Store mock transactions in memory, render the list, filter by status and date, update the succeeded total, and cover pure helpers with Vitest tests.
-- [ ] **Step 4 — Deploy:** Publish the static site to GitHub Pages.
