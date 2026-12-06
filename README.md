@@ -7,24 +7,28 @@ A frontend portfolio project featuring a simulated checkout form with live Luhn 
 ## Security & Privacy Practices
 
 - **Never store or log full card numbers:** The raw card number is used transiently in memory solely to run the Luhn check and extract the last four digits via `maskCardNumber()`. It is never written to `localStorage`, `sessionStorage`, cookies, URL parameters, or `console.log`.
-- **Masked display after submission:** Only the masked suffix (e.g., `•••• 1111`) is kept in the transaction record and shown in the UI.
+- **Defensive model validation:** `createTransaction()` rejects unmasked card numbers so full PANs cannot enter the in-memory transaction list.
+- **XSS-safe rendering:** Dynamic values (cardholder names, totals, statuses) are inserted via `textContent` rather than `innerHTML`.
 
 ## Tech Stack
 
 - Plain JavaScript (ES Modules), HTML5, CSS3
-- [Vitest](https://vitest.dev/) for unit testing pure validation and masking logic
+- [Vitest](https://vitest.dev/) for unit testing pure validation, masking, filtering, and total logic
 
 ## Project Structure
 
 ```text
-├── index.html               # Checkout form and transaction list markup
-├── styles.css               # Base layout and form styles
-├── package.json             # Project metadata and Vitest scripts
+├── index.html                  # Checkout form and transaction list markup
+├── styles.css                  # Layout, validation, and transaction list styles
+├── package.json                # Project metadata and Vitest scripts
 ├── src/
-│   ├── validation.js        # Pure validation (Luhn, name, amount) and masking helpers
-│   └── app.js               # UI state and DOM wiring (Step 2 & Step 3)
+│   ├── validation.js           # Pure validation (Luhn, name, amount) and masking helpers
+│   ├── transactions.js         # Pure transaction creation, filtering, and cent-safe totals
+│   ├── mockTransactions.js     # In-memory seed transactions (no browser storage)
+│   └── app.js                  # DOM wiring, live validation, and list rendering
 └── tests/
-    └── validation.test.js   # Unit tests for validation and masking
+    ├── validation.test.js      # Unit tests for validation and masking
+    └── transactions.test.js    # Unit tests for transaction records, filters, and totals
 ```
 
 ## Getting Started
@@ -46,6 +50,6 @@ A frontend portfolio project featuring a simulated checkout form with live Luhn 
 ## Step-by-Step Build Plan
 
 - [x] **Step 1 — Validation & Tests:** Implement `normalizeCardNumber`, `isValidLuhn`, `getLastFourDigits`, `maskCardNumber`, `validateName`, `validateAmount`, and `validateCheckoutForm` with Vitest unit tests.
-- [ ] **Step 2 — Checkout Form UI:** Wire live field validation, error messages, form submission, card-input clearing, and masked confirmation banner in `src/app.js`.
-- [ ] **Step 3 — Transaction List & Filters:** Store mock transactions in memory, render the list, filter by status and date, and update the displayed total (extract pure filter/total helpers and add Vitest tests for them too).
+- [x] **Step 2 — Checkout Form UI:** Wire live field validation, error messages, form submission, card-input clearing, and masked confirmation banner in `src/app.js`.
+- [x] **Step 3 — Transaction List & Filters:** Store mock transactions in memory, render the list, filter by status and date, update the succeeded total, and cover pure helpers with Vitest tests.
 - [ ] **Step 4 — Deploy:** Publish the static site to GitHub Pages.

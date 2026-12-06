@@ -59,8 +59,11 @@
 
       <section class="card" aria-labelledby="transactions-heading">
         <div class="section-header">
-          <h2 id="transactions-heading">Transactions</h2>
-          <p class="total-display">Total: <strong id="transactions-total">$0.00</strong></p>
+          <div>
+            <h2 id="transactions-heading">Transactions</h2>
+            <p id="transactions-count" class="transaction-subtitle"></p>
+          </div>
+          <p class="total-display">Succeeded Total: <strong id="transactions-total">$0.00</strong></p>
         </div>
 
         <div class="filters">
@@ -76,6 +79,7 @@
             Date
             <input id="date-filter" type="date" />
           </label>
+          <button type="button" id="clear-filters" class="btn-secondary">Clear Filters</button>
         </div>
 
         <ul id="transaction-list" class="transaction-list"></ul>
