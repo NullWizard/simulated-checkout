@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simulated Checkout &amp; Transaction List</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="page-header">
+        <h1>Simulated Checkout</h1>
+        <p class="disclaimer">
+          Demo only — no real payments are processed, and full card numbers are never stored or logged.
+        </p>
+      </header>
+
+      <section class="card" aria-labelledby="checkout-heading">
+        <h2 id="checkout-heading">Payment Details</h2>
+        <form id="checkout-form" novalidate>
+          <div class="field">
+            <label for="cardholder-name">Cardholder Name</label>
+            <input id="cardholder-name" name="name" type="text" autocomplete="off" required />
+            <p class="error-text" id="name-error" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label for="payment-amount">Amount (USD)</label>
+            <input
+              id="payment-amount"
+              name="amount"
+              type="text"
+              inputmode="decimal"
+              placeholder="0.00"
+              required
+            />
+            <p class="error-text" id="amount-error" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label for="card-number">Card Number (Test Numbers Only)</label>
+            <input
+              id="card-number"
+              name="cardNumber"
+              type="text"
+              inputmode="numeric"
+              autocomplete="off"
+              placeholder="4111 1111 1111 1111"
+              required
+            />
+            <p class="error-text" id="card-error" aria-live="polite"></p>
+          </div>
+
+          <button type="submit">Submit Mock Payment</button>
+        </form>
+
+        <div id="submission-banner" class="banner" hidden aria-live="polite"></div>
+      </section>
+
+      <section class="card" aria-labelledby="transactions-heading">
+        <div class="section-header">
+          <h2 id="transactions-heading">Transactions</h2>
+          <p class="total-display">Total: <strong id="transactions-total">$0.00</strong></p>
+        </div>
+
+        <div class="filters">
+          <label>
+            Status
+            <select id="status-filter">
+              <option value="all">All</option>
+              <option value="succeeded">Succeeded</option>
+              <option value="failed">Failed</option>
+            </select>
+          </label>
+          <label>
+            Date
+            <input id="date-filter" type="date" />
+          </label>
+        </div>
+
+        <ul id="transaction-list" class="transaction-list"></ul>
+      </section>
+    </main>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>

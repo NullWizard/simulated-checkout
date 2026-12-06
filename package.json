@@ -1,0 +1,13 @@
+{
+  "name": "simulated-checkout",
+  "version": "0.1.0",
+  "description": "Simulated checkout form with Luhn card validation, masked card display, and filterable in-memory transaction list.",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "vitest": "^3.1.1"
+  }
+}
